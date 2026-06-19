@@ -225,21 +225,39 @@ h1 {
   line-height: 1.7;
 }
 
+.accordion-hint {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 201, 40, 0.34);
+  background: rgba(255, 201, 40, 0.1);
+  color: #f8e29a;
+  font-weight: 700;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 
 .service-card {
-  min-height: 380px;
+  min-height: 392px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 26px;
+  gap: 18px;
   padding: 24px;
   border: 1px solid var(--line);
   background: var(--panel);
+  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease, transform 220ms ease;
+}
+
+.service-card.is-open {
+  border-color: rgba(255, 201, 40, 0.78);
+  background: linear-gradient(180deg, rgba(71, 168, 223, 0.18), rgba(12, 45, 72, 0.95));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 201, 40, 0.18);
 }
 
 .featured-card {
@@ -252,6 +270,45 @@ h1 {
   background: linear-gradient(180deg, rgba(71, 168, 223, 0.22), rgba(12, 45, 72, 0.9));
 }
 
+.service-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  gap: 16px;
+  align-items: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.service-main {
+  display: grid;
+}
+
+.toggle-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 201, 40, 0.44);
+  background: rgba(255, 201, 40, 0.1);
+  color: var(--gold);
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.service-card.is-open .toggle-icon {
+  background: var(--gold);
+  color: #06111b;
+  transform: rotate(180deg);
+}
+
 .service-label {
   margin-bottom: 12px;
   color: var(--gold);
@@ -260,12 +317,15 @@ h1 {
   text-transform: uppercase;
 }
 
-.service-card h3 {
+.service-name {
+  display: block;
   margin-bottom: 12px;
   font-size: 1.7rem;
+  font-weight: 800;
 }
 
 .price {
+  display: block;
   margin-bottom: 14px;
   font-size: 2.2rem;
   font-weight: 800;
@@ -277,32 +337,92 @@ h1 {
   line-height: 1.55;
 }
 
-.service-card ul {
+.service-meta {
   display: grid;
-  gap: 12px;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.service-meta span {
+  display: block;
+  padding: 9px 12px;
+  border: 1px solid rgba(247, 251, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.service-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: #dceaf4;
+  line-height: 1.68;
+  transition: max-height 420ms ease, opacity 260ms ease, margin-top 260ms ease;
+}
+
+.service-card.is-open .service-panel {
+  max-height: 1900px;
+  margin-top: 2px;
+  opacity: 1;
+}
+
+.service-panel p {
+  margin-bottom: 16px;
+}
+
+.service-panel h4 {
+  margin: 22px 0 10px;
+  color: #ffffff;
+  font-size: 1.02rem;
+}
+
+.package-kicker {
+  color: #ffffff;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.includes-title {
+  margin-bottom: 10px;
+  color: #f8e29a;
+  font-weight: 800;
+}
+
+.check-list {
+  display: grid;
+  gap: 10px;
   margin: 0;
   padding: 0;
-  color: var(--muted);
+  color: #dceaf4;
   list-style: none;
 }
 
-.service-card li {
-  padding-left: 18px;
+.check-list li {
+  min-width: 0;
+  padding-left: 28px;
   position: relative;
 }
 
-.service-card li::before {
-  content: "";
+.check-list li::before {
+  content: "✔";
   position: absolute;
-  top: 0.72em;
+  top: 0;
   left: 0;
-  width: 6px;
-  height: 6px;
-  background: var(--gold);
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.result-block {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid rgba(255, 201, 40, 0.22);
+  background: rgba(255, 201, 40, 0.08);
 }
 
 .service-card a {
   width: 100%;
+  margin-top: auto;
 }
 
 .split-section {
@@ -411,7 +531,7 @@ h1 {
 
 @media (max-width: 1020px) {
   .services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .proof-grid,
@@ -479,6 +599,24 @@ h1 {
 
   .service-card {
     min-height: 320px;
+    padding: 22px;
+  }
+
+  .service-toggle {
+    grid-template-columns: 1fr 40px;
+  }
+
+  .toggle-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .service-card.is-open .service-panel {
+    max-height: 2300px;
+  }
+
+  .check-list {
+    gap: 11px;
   }
 
   .section {
